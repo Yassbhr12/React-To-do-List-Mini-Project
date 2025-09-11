@@ -1,5 +1,6 @@
 import React from "react";
 import { useState } from "react";
+import { ToDoList } from "./ToDoList";
 
 function App() {
   const [items , setItems] = useState([]);
@@ -16,6 +17,15 @@ function App() {
     const enterValue = event.target.value
     setItem(enterValue);
   }
+
+  function deleteItem(id){
+    setItems((previousItems)=>{
+      return previousItems.filter((elm,index)=>{
+        return index!== id;
+      })
+    })
+
+  }
   
   return (
     <div className="container">
@@ -30,8 +40,17 @@ function App() {
       </div>
       <div>
         <ul>
-          {items.map(item=> item && <li key={item}>{item}</li>)}
-          
+
+          {items.map(
+            (item,index)=>
+             item && <ToDoList 
+              key={index} 
+              id = {index} 
+              onChecked = {deleteItem} 
+              text = {item} 
+             />
+             )}
+        
         </ul>
       </div>
     </div>
